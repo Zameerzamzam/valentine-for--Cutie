@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>For Shayadi ❤️</title>
+  <title>For Shayadi 💛</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
       margin: 0;
       height: 100vh;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      background: linear-gradient(135deg, #ffb3c6, #ffd6e0);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -17,15 +18,16 @@
 
     .card {
       background: white;
-      padding: 35px 45px;
+      padding: 32px 28px;
       border-radius: 22px;
       text-align: center;
       box-shadow: 0 20px 45px rgba(0,0,0,0.25);
       max-width: 380px;
+      width: 90%;
     }
 
     h1 {
-      color: #ff4d6d;
+      color: #ff5d8f;
       margin-bottom: 10px;
     }
 
@@ -36,9 +38,9 @@
     }
 
     .buttons {
-      margin-top: 28px;
+      margin-top: 26px;
       position: relative;
-      height: 55px;
+      height: 60px;
     }
 
     button {
@@ -51,12 +53,12 @@
     }
 
     #yes {
-      background: #ff4d6d;
+      background: #ff5d8f;
       color: white;
     }
 
     #yes:hover {
-      transform: scale(1.12);
+      transform: scale(1.1);
     }
 
     #no {
@@ -68,9 +70,9 @@
 
     .heart {
       position: fixed;
-      color: #ff4d6d;
       font-size: 22px;
       animation: float 4s linear infinite;
+      pointer-events: none;
     }
 
     @keyframes float {
@@ -88,19 +90,24 @@
 <body>
 
   <div class="card">
-    <h1>Hey Shayadi ❤️</h1>
+    <h1>Hey Shayadi 💛</h1>
     <p>
-      You came into my life as a smile,<br>
-      stayed as a habit,<br>
-      and now… you’re special. 🙈<br><br>
+      You’re someone who makes conversations lighter<br>
+      and days a little better 😊<br><br>
 
       Shayadi aka <b>Sha’ Baan</b>,<br>
-      will you be my Valentine? 🌹
+      would you like to be my<br>
+      <b>Valentine Friend</b> this year? 🌼
     </p>
 
     <div class="buttons">
-      <button id="yes" onclick="yesClicked()">Yes 💖</button>
-      <button id="no" onmouseover="moveNo()">No 🙈</button>
+      <button id="yes" onclick="yesClicked()">Yes 😊</button>
+      <button id="no"
+        onmouseover="moveNo()"
+        ontouchstart="moveNo()"
+        onclick="moveNo()">
+        No 🙈
+      </button>
     </div>
   </div>
 
@@ -113,17 +120,17 @@
           justify-content:center;
           align-items:center;
           flex-direction:column;
-          background:linear-gradient(135deg,#ff758c,#ff7eb3);
+          background:linear-gradient(135deg,#ffb3c6,#ffd6e0);
           color:white;
           font-family:'Segoe UI',sans-serif;
           text-align:center;
           padding:20px;
         ">
-          <h1>She Said YES! 💕</h1>
+          <h1>Yay! 💛</h1>
           <p style="font-size:18px; max-width:500px;">
-            Shayadi, you just made my heart skip a beat 😍<br><br>
-            Thank you for being you,<br>
-            and for making this Valentine’s Day special 🌹
+            Thank you, Shayadi 😊<br><br>
+            I’m really glad to have you as my Valentine Friend 🌼<br>
+            Just good vibes, smiles, and friendship 💛
           </p>
         </div>
       `;
@@ -131,15 +138,20 @@
 
     function moveNo() {
       const noBtn = document.getElementById("no");
-      const x = Math.random() * 220 - 110;
-      const y = Math.random() * 120 - 60;
+
+      const maxX = window.innerWidth / 3;
+      const maxY = window.innerHeight / 6;
+
+      const x = Math.random() * maxX - maxX / 2;
+      const y = Math.random() * maxY - maxY / 2;
+
       noBtn.style.transform = `translate(${x}px, ${y}px)`;
     }
 
     function createHeart() {
       const heart = document.createElement("div");
       heart.className = "heart";
-      heart.innerHTML = "❤️";
+      heart.innerHTML = "💛";
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.bottom = "0px";
       document.body.appendChild(heart);
@@ -149,7 +161,7 @@
       }, 4000);
     }
 
-    setInterval(createHeart, 280);
+    setInterval(createHeart, 350);
   </script>
 
 </body>
